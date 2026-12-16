@@ -1,0 +1,12 @@
+# 构建产物（安装包只通过 GitHub Releases 发布）
+build/
+*.apk
+*.zip
+*.keystore
+
+# 系统/编辑器文件
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
