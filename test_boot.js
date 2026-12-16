@@ -1,7 +1,9 @@
 // 启动冒烟测试：完整执行 chat.html 脚本 + 模拟核心交互
 const fs = require("fs");
 const vm = require("vm");
-const html = fs.readFileSync(__dirname + "/ChatApp/assets/chat.html", "utf8");
+const HTML_PATH = fs.existsSync(__dirname + "/ChatApp/assets/chat.html")
+  ? __dirname + "/ChatApp/assets/chat.html" : __dirname + "/assets/chat.html";
+const html = fs.readFileSync(HTML_PATH, "utf8");
 const js = html.match(/<script>([\s\S]*?)<\/script>/)[1];
 
 function makeEl(id) {
@@ -689,7 +691,7 @@ const assert = (c, m) => { if (!c) throw new Error(m || "assertion failed"); };
 
 /* 19. 设置面板重构：按钮位置 / 删除保存清空 / 滑条 / 更改即生效并收起 */
 {
-  const html = require("fs").readFileSync(__dirname + "/ChatApp/assets/chat.html", "utf8");
+  const html = require("fs").readFileSync((require("fs").existsSync(__dirname + "/ChatApp/assets/chat.html") ? __dirname + "/ChatApp/assets/chat.html" : __dirname + "/assets/chat.html"), "utf8");
   check("19a 获取模型按钮位于模型名称之后，保存/清空按钮已移除", () => {
     const drawer = html.slice(html.indexOf('id="drawer"'), html.indexOf('id="toast"'));
     const iModel = drawer.indexOf('id="fModel"');
